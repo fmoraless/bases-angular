@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
+import { UpperCasePipe } from "@angular/common";
+import { ChangeDetectionStrategy, Component, computed, signal } from "@angular/core";
 
 
 @Component({
   templateUrl: 'hero-page.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  imports: [UpperCasePipe]
 })
 
 export class HeroPageComponent {
@@ -12,13 +13,23 @@ export class HeroPageComponent {
   age = signal(45)
 
 
+  heroDescription = computed(() => {
+    const description = `${ this.name() } - ${ this.age() }`;
+    console.log('Calculando descripción del héroe');
+    return description;
+  });
+
+
+  capitalizedName = computed(() => this.name().toUpperCase());
+
+
   constructor() {
 
   }
 
-  getHeroDescription(){
+  /* getHeroDescription(){
     return `${ this.name() } - ${ this.age() }`;
-  }
+  } */
 
   changeHero(): void{
     this.name.set('Spiderman');
